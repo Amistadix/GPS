@@ -18,6 +18,25 @@ function card(project, access) {
   link.textContent = project.name;
   const note = document.createElement('small');
   note.textContent = access;
+  if(new URL(link.href).hostname==='promina-field-gps.kirilzhegov.chatgpt.site'){
+    link.textContent='HEC Promina';
+    link.href='https://promina-field-gps.kirilzhegov.chatgpt.site/';
+    const pair=document.createElement('div');
+    pair.style.cssText='grid-column:1/-1;order:-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px';
+    for(const live of [true,false]){
+      const box=document.createElement('article'),img=new Image(),btn=live?link:document.createElement('button'),caption=document.createElement('small');
+      box.style.cssText='background:#152832;color:white;border-radius:16px;overflow:hidden;display:flex;flex-direction:column';
+      img.alt='';img.style.cssText='width:100%;aspect-ratio:2/1;object-fit:cover';
+      img.onerror=()=>{img.onerror=null;img.src='./assets/field.webp'};
+      img.src=live?'./assets/field.webp':'https://images.unsplash.com/photo-1509391366360-2e959784a276?w=1000&q=85';
+      if(!live){btn.disabled=true;btn.textContent='HEC Benante';img.style.filter='saturate(.55)'}
+      btn.style.cssText='display:block;text-align:center;text-decoration:none;font:700 18px system-ui;padding:14px;border:0;border-radius:10px;margin:16px 16px 0;color:white;background:'+(live?'#087563;cursor:pointer':'#40545f;cursor:default');
+      caption.textContent=live?'Croatia · '+access:'Under Construction';
+      caption.style.cssText='text-align:center;padding:11px 8px 16px;color:'+(live?'#dceae8':'#ffce87');
+      box.append(img,btn,caption);pair.append(box);
+    }
+    return pair;
+  }
   item.append(link, note);
   return item;
 }
